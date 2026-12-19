@@ -99,6 +99,25 @@ describe('HdfcGatewayService', () => {
     });
   });
 
+  it('omits customer_email when no email is provided', async () => {
+    respond(200, {
+      status: 'NEW',
+      id: 'ordeh_1',
+      order_id: order.hdfcOrderId,
+      payment_links: {
+        web: 'https://smartgateway.hdfcuat.bank.in/orders/ordeh_1/payment-page',
+      },
+    });
+
+    await new HdfcGatewayService(config()).createSession(order, {
+      ...customer,
+      email: undefined,
+    });
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(JSON.parse(init.body as string)).not.toHaveProperty('customer_email');
+  });
+
   it('rejects a session response without an HTTPS payment link', async () => {
     respond(200, { status: 'NEW', payment_links: { web: 'http://evil.example/pay' } });
 

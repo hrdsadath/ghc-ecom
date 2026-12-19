@@ -7,6 +7,7 @@ import { IconChevronLeft, IconChevronRight, IconHeart, IconMinus, IconPlay, Icon
 import ProductVariantSelector from '../components/ProductVariantSelector';
 import StoreFooter from '../components/StoreFooter';
 import TrustBadges from '../components/TrustBadges';
+import { FestivePrivilegeNote, FestiveStarIcon } from '../components/FestiveDecor';
 import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 import { api } from '../lib/api';
@@ -385,9 +386,15 @@ export const ProductDetailPage = ({ initialProduct, initialSlug }: ProductDetail
 
                     {/* Product Purchase Column */}
                     <div className="glass-panel rounded-3xl p-6 sm:p-8 lg:sticky lg:top-24 lg:self-start">
-                        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">
-                            {product.category.name}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">
+                                {product.category.name}
+                            </span>
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#b48a37]/30 bg-[#faf6ee] px-2.5 py-0.5 text-[10px] font-semibold text-[#163226]">
+                                <FestiveStarIcon size={9} className="text-[#b48a37]" />
+                                Christmas &amp; New Year Edit
+                            </span>
+                        </div>
 
                         <div className="mt-2 flex items-start justify-between gap-4">
                             <h1 className="font-display text-3xl font-bold leading-tight text-cream sm:text-4xl">
@@ -417,6 +424,8 @@ export const ProductDetailPage = ({ initialProduct, initialSlug }: ProductDetail
                             )}
                             <span className="ml-auto text-xs font-medium text-gold-400/90">Taxes included</span>
                         </div>
+
+                        <FestivePrivilegeNote variant="card" className="mt-5" />
 
                         <ProductVariantSelector
                             product={product}
@@ -493,7 +502,7 @@ export const ProductDetailPage = ({ initialProduct, initialSlug }: ProductDetail
                             )}
                             <div className="flex justify-between rounded-xl p-3 border border-stone-200/80 bg-white/80">
                                 <dt className="text-cream/70 font-medium">Packaging Safety</dt>
-                                <dd className="font-semibold text-cream">Multi-layer bubble & foam</dd>
+                                <dd className="font-semibold text-cream">Gift-ready holiday care &amp; shockproof wrap</dd>
                             </div>
                             <div className="flex justify-between rounded-xl p-3 border border-stone-200/80 bg-white/80">
                                 <dt className="text-cream/70 font-medium">Direct Store Concierge</dt>

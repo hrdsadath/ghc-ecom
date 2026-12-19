@@ -12,8 +12,8 @@ const TrustBadges = () => (
                 },
                 {
                     icon: <IconCheckCircle size={22} className="text-gold-300" />,
-                    title: 'Safe Transit Packaging',
-                    copy: 'Multi-layer bubble wrap & shock-absorbent cushioning for zero breakage.',
+                    title: 'Gift-Ready Safe Packaging',
+                    copy: 'Festive presentation care with multi-layer shockproof cushioning for zero breakage.',
                 },
                 {
                     icon: <IconShieldCheck size={22} className="text-gold-300" />,
@@ -23,7 +23,7 @@ const TrustBadges = () => (
             ].map(({ icon, title, copy }, index) => (
                 <article
                     key={index}
-                    className="glass-card group relative flex items-start gap-4 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-400/40 hover:shadow-[0_12px_30px_rgba(212,175,55,0.12)]"
+                    className="glass-card group relative flex items-start gap-4 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#163226]/40 hover:shadow-[0_12px_30px_rgba(22,50,38,0.1)]"
                 >
                     <div className="glass-pill grid size-12 shrink-0 place-items-center rounded-xl border-gold-400/30 bg-gold-400/10 shadow-[0_0_15px_rgba(212,175,55,0.15)] group-hover:scale-105 group-hover:border-gold-400/60 transition-transform">
                         {icon}

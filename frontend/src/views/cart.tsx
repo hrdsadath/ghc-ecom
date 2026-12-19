@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import { IconArrowRight, IconMinus, IconPackage, IconPlus, IconTrash } from '../components/Icons';
 import StoreFooter from '../components/StoreFooter';
 import TrustBadges from '../components/TrustBadges';
+import { FestiveHollyMark, FestivePrivilegeNote } from '../components/FestiveDecor';
 import { useCart } from '../contexts/CartContext';
 import { fallbackImage, rupees } from '../lib/commerce';
 
@@ -22,8 +23,9 @@ const CartPage = () => {
                 <header className="glass-panel relative mb-10 overflow-hidden rounded-3xl border border-stone-200/80 p-6 sm:p-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
                     <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-gold-400/10 blur-3xl" />
                     <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
-                            Order Review
+                        <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                            <FestiveHollyMark size={15} />
+                            Order Review · Christmas &amp; New Year 2027
                         </span>
                         <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-cream sm:text-5xl">
                             Shopping Bag
@@ -145,6 +147,8 @@ const CartPage = () => {
                                     <span className="text-cream/70">Included in prices</span>
                                 </div>
                             </div>
+
+                            <FestivePrivilegeNote variant="card" className="mt-5" />
 
                             <div className="mt-5 flex justify-between items-baseline">
                                 <span className="font-display text-lg font-bold text-cream">Estimated Total</span>

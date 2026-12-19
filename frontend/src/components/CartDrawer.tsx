@@ -4,6 +4,7 @@ import { useCart } from '../contexts/CartContext';
 import { fallbackImage, rupees } from '../lib/commerce';
 import { useDialog } from '../hooks/useDialog';
 import { IconArrowRight, IconClose, IconMinus, IconPackage, IconPlus } from './Icons';
+import { FestivePrivilegeNote } from './FestiveDecor';
 
 const CartDrawer = () => {
     const { cart, error, isCartOpen, closeCart, updateQuantity, removeItem, loading } = useCart();
@@ -152,7 +153,8 @@ const CartDrawer = () => {
 
                 {/* Footer with Checkout CTA */}
                 {items.length > 0 && (
-                    <footer className="border-t border-stone-200/80 bg-[#faf8f5]/95 px-6 py-6 sm:px-8 backdrop-blur-xl">
+                    <footer className="border-t border-stone-200/80 bg-[#faf8f5]/95 px-6 py-5 sm:px-8 backdrop-blur-xl">
+                        <FestivePrivilegeNote variant="inline" className="mb-4 w-full justify-center" />
                         <div className="mb-5 flex items-end justify-between">
                             <div>
                                 <span className="text-xs text-cream/70 font-medium">Estimated Total</span>

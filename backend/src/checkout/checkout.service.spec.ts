@@ -95,6 +95,85 @@ describe('CheckoutService', () => {
     ]);
   });
 
+  it('creates a quote without contactEmail and omits email from addressSnapshot', async () => {
+    const cart = {
+      id: 'cart-id',
+      userId: null,
+      guestTokenHash: 'hash',
+      status: CartStatus.ACTIVE,
+      expiresAt: new Date(Date.now() + 60_000),
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      items: [
+        {
+          id: 'item-id',
+          cartId: 'cart-id',
+          variantId: 'variant-id',
+          quantity: 1,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          variant: {
+            id: 'variant-id',
+            sku: 'SKU-1',
+            alias: 'GOLD SET',
+            attributes: { color: 'Gold' },
+            pricePaise: 1_100,
+            imageLinks: [],
+            product: {
+              name: 'Stored Product',
+              images: [],
+            },
+          },
+        },
+      ],
+    };
+    let quoteData: Record<string, unknown> | undefined;
+    const transaction = {
+      checkoutQuote: {
+        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+        create: jest.fn(({ data }) => {
+          quoteData = data;
+          return Promise.resolve({ id: 'quote-id', ...data });
+        }),
+      },
+      $executeRaw: jest.fn().mockResolvedValue(1),
+      $queryRaw: jest.fn().mockResolvedValue([{ pendingQuoteId: null, expired: 0, reserved: 1 }]),
+    };
+    const prisma = {
+      $transaction: jest.fn((callback) => callback(transaction)),
+    };
+    const carts = {
+      optionalUserId: jest.fn().mockResolvedValue(undefined),
+      requireAccessibleCart: jest.fn().mockResolvedValue(cart),
+    };
+    const service = new CheckoutService(prisma as never, carts as never);
+
+    await service.createQuote(
+      {
+        cartId: 'cart-id',
+        shippingAddress: {
+          recipientName: 'Guest',
+          phone: '9876543210',
+          line1: '1 Test Road',
+          line2: '',
+          city: 'Mumbai',
+          state: 'Maharashtra',
+          postalCode: '400001',
+          country: 'IN',
+        },
+      },
+      undefined,
+      'guest-token',
+    );
+
+    expect(quoteData?.addressSnapshot).not.toHaveProperty('email');
+    expect(quoteData?.addressSnapshot).toMatchObject({
+      recipientName: 'Guest',
+      phone: '9876543210',
+      city: 'Mumbai',
+    });
+  });
+
   it('reuses the active quote behind an unexpired pending payment instead of replacing it', async () => {
     const activeQuote = {
       id: 'quote-id',

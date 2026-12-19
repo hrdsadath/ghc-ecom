@@ -6,6 +6,7 @@ import { isStaffSession, useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
 import { api, getCartIdentity, saveCartIdentity } from '../lib/api';
 import { safeInternalPath } from '../lib/navigation';
+import { FestivePrivilegeNote, FestiveRibbon, FestiveSnowfall, FestiveStarIcon } from '../components/FestiveDecor';
 
 const AuthPage = () => {
     const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
@@ -92,10 +93,13 @@ const AuthPage = () => {
             <div className="pointer-events-none absolute -left-40 top-1/4 size-[500px] rounded-full bg-gold-400/5 blur-[120px]" />
             <div className="pointer-events-none absolute -right-40 bottom-1/4 size-[500px] rounded-full bg-amber-500/5 blur-[120px]" />
 
+            <FestiveSnowfall />
+            <FestiveRibbon showConcierge={false} />
             {/* Header */}
             <header className="glass-panel relative z-20 flex h-20 items-center justify-between border-b border-white/10 px-6 sm:px-10">
-                <Link to="/" className="text-sm font-bold tracking-[0.2em] text-cream sm:text-base">
+                <Link to="/" className="inline-flex items-center gap-1.5 font-display text-lg font-bold tracking-[0.2em] text-cream sm:text-xl">
                     GLOCKERY
+                    <FestiveStarIcon size={11} className="text-[#c9a35b] festive-twinkle" />
                 </Link>
                 <Link to="/" className="glass-pill rounded-full px-4 py-1.5 text-xs text-cream/70 hover:text-white transition">
                     Return to Store
@@ -141,6 +145,7 @@ const AuthPage = () => {
                             ? 'Access saved addresses, past orders, and your personal wishlist.'
                             : 'Begin your collection. Join Glockery Home Centre for faster checkout and order tracking.'}
                     </p>
+                    <FestivePrivilegeNote variant="inline" className="mt-4" />
 
                     <form onSubmit={submit} className="mt-8 space-y-4">
                         {mode === 'register' && (

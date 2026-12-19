@@ -430,4 +430,18 @@ describe('HdfcPaymentsService', () => {
     expect(ids.size).toBe(50);
     for (const id of ids) expect(id).toMatch(/^[A-Z0-9]{1,20}$/);
   });
+
+  it('omits email from customerFor when addressSnapshot has no email', () => {
+    const customer = HdfcPaymentsService.customerFor({
+      ...pendingOrder,
+      addressSnapshot: {
+        recipientName: 'Asha Menon',
+        phone: '+91 98765-43210',
+        city: 'Pune',
+      },
+    });
+
+    expect(customer.email).toBeUndefined();
+    expect(customer.phone).toBe('9876543210');
+  });
 });

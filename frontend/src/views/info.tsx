@@ -5,6 +5,7 @@ import { Link } from '../lib/router';
 import Header from '../components/Header';
 import StoreFooter from '../components/StoreFooter';
 import TrustBadges from '../components/TrustBadges';
+import { FestiveHollyMark, FestivePrivilegeNote } from '../components/FestiveDecor';
 import { InfoPageKind, pageContent } from '../lib/info-content';
 
 export const InfoPage = ({ kind = 'about' }: { kind?: InfoPageKind }) => {
@@ -55,15 +56,22 @@ export const InfoPage = ({ kind = 'about' }: { kind?: InfoPageKind }) => {
                 {/* Hero Header Pavilion */}
                 <header className="glass-panel relative mt-6 overflow-hidden rounded-3xl border border-stone-200/80 p-8 sm:p-12">
                     <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-gold-400/10 blur-3xl" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
-                        {page.eyebrow}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
+                            {page.eyebrow}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#b48a37]/30 bg-[#faf6ee] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#163226]">
+                            <FestiveHollyMark size={13} />
+                            Christmas &amp; New Year 2027
+                        </span>
+                    </div>
                     <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-cream sm:text-5xl lg:text-6xl">
                         {page.title}
                     </h1>
                     <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-cream/75">
                         {page.intro}
                     </p>
+                    <FestivePrivilegeNote variant="inline" className="mt-5" />
                 </header>
 
                 {/* Content Section */}

@@ -7,6 +7,7 @@ import StoreFooter from '../components/StoreFooter';
 import ProductCard from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/Skeleton';
 import TrustBadges from '../components/TrustBadges';
+import { FestiveHollyMark, FestivePrivilegeNote } from '../components/FestiveDecor';
 import { useWishlist } from '../contexts/WishlistContext';
 import { api } from '../lib/api';
 import { Product } from '../types';
@@ -35,15 +36,17 @@ const WishlistPage = () => {
                 {/* Glass Wishlist Header */}
                 <header className="glass-panel relative mb-10 overflow-hidden rounded-3xl border border-stone-200/80 p-6 sm:p-10">
                     <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-gold-400/10 blur-3xl" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
-                        Personal Sanctuary
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                        <FestiveHollyMark size={15} />
+                        Personal Sanctuary · Christmas &amp; New Year 2027
                     </span>
                     <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-cream sm:text-5xl lg:text-6xl">
                         Your Saved Pieces
                     </h1>
                     <p className="mt-3 max-w-xl text-xs sm:text-sm leading-relaxed text-cream/75">
-                        Keep the crockery, dinner sets, and kitchenware that caught your eye saved for your next order.
+                        Keep the crockery, dinner sets, and kitchenware that caught your eye saved for festive gifting and New Year gatherings.
                     </p>
+                    <FestivePrivilegeNote variant="inline" className="mt-4" />
                 </header>
 
                 {loading ? (

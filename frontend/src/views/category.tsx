@@ -8,6 +8,7 @@ import ProductCard from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/Skeleton';
 import StoreFooter from '../components/StoreFooter';
 import TrustBadges from '../components/TrustBadges';
+import { FestiveHollyMark, FestivePrivilegeNote } from '../components/FestiveDecor';
 import { api } from '../lib/api';
 import { titleCase } from '../lib/commerce';
 import { PaginatedProducts, Product } from '../types';
@@ -90,8 +91,9 @@ const CategoryPage = ({ initialData, initialCategoryId, initialPage }: CategoryP
                 {/* Glass Category Hero Header */}
                 <header className="glass-panel relative mb-10 overflow-hidden rounded-3xl border border-stone-200/80 p-6 sm:p-10">
                     <div className="pointer-events-none absolute -right-16 -top-16 size-80 rounded-full bg-gold-400/10 blur-3xl" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
-                        Curated Collection
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                        <FestiveHollyMark size={15} />
+                        Christmas &amp; New Year 2027 · Curated Collection
                     </span>
                     <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-cream sm:text-5xl lg:text-6xl">
                         {categoryTitle}
@@ -99,6 +101,7 @@ const CategoryPage = ({ initialData, initialCategoryId, initialPage }: CategoryP
                     <p className="mt-3 text-xs sm:text-sm text-cream/75" aria-live="polite">
                         {loading ? 'Curating collection…' : `Showing ${total} ${total === 1 ? 'curated item' : 'curated items'}`}
                     </p>
+                    <FestivePrivilegeNote variant="inline" className="mt-4" />
                 </header>
 
                 {error ? (

@@ -7,6 +7,7 @@ import { fallbackImage, rupees } from '../lib/commerce';
 import { lowestPricedVariant, primaryImageForVariant, productHasColourOptions, variantPricesDiffer } from '../lib/product-options';
 import { Product } from '../types';
 import { IconHeart } from './Icons';
+import { FestiveStarIcon } from './FestiveDecor';
 
 const ProductCard = ({ product, priority = false }: { product: Product; priority?: boolean }) => {
     const { addVariant } = useCart();
@@ -101,14 +102,22 @@ const ProductCard = ({ product, priority = false }: { product: Product; priority
                 </div>
 
                 <div className="space-y-3 pt-1">
-                    <div className="flex items-baseline gap-2">
-                        <span className="text-base sm:text-lg font-bold tabular-nums text-cream">
-                            {variant ? `${hasVariablePrices ? 'From ' : ''}${rupees(variant.pricePaise)}` : 'Unavailable'}
-                        </span>
-                        {hasDiscount && (
-                            <s className="text-xs font-medium tabular-nums text-cream/55">
-                                {rupees(variant!.compareAtPricePaise!)}
-                            </s>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                        <div className="flex items-baseline gap-2">
+                            <span className="text-base sm:text-lg font-bold tabular-nums text-cream">
+                                {variant ? `${hasVariablePrices ? 'From ' : ''}${rupees(variant.pricePaise)}` : 'Unavailable'}
+                            </span>
+                            {hasDiscount && (
+                                <s className="text-xs font-medium tabular-nums text-cream/55">
+                                    {rupees(variant!.compareAtPricePaise!)}
+                                </s>
+                            )}
+                        </div>
+                        {variant && !outOfStock && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#b48a37]/30 bg-[#faf6ee] px-2 py-0.5 text-[9.5px] font-semibold tracking-wide text-[#7a1829]">
+                                <FestiveStarIcon size={8} className="text-[#b48a37]" />
+                                20% off w/ code
+                            </span>
                         )}
                     </div>
 

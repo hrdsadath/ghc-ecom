@@ -5,6 +5,7 @@ import { useWishlist } from '../contexts/WishlistContext';
 import { Product } from '../types';
 import { IconCheck, IconHeart, IconMinus, IconPlus, IconShieldCheck, IconX } from './Icons';
 import ProductVariantSelector from './ProductVariantSelector';
+import { FestivePrivilegeNote } from './FestiveDecor';
 import { primaryImageForVariant } from '../lib/product-options';
 
 interface QuickViewModalProps {
@@ -111,9 +112,12 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose }) => 
                             compact
                         />
 
-                        <div className="mt-6 flex items-baseline gap-3">
-                            <span className="font-display text-3xl text-gold-300">{variant ? rupees(variant.pricePaise) : 'Unavailable'}</span>
-                            {variant?.compareAtPricePaise && <span className="text-xs text-cream/40 line-through">{rupees(variant.compareAtPricePaise)}</span>}
+                        <div className="mt-6 space-y-2">
+                            <div className="flex items-baseline gap-3">
+                                <span className="font-display text-3xl text-gold-300">{variant ? rupees(variant.pricePaise) : 'Unavailable'}</span>
+                                {variant?.compareAtPricePaise && <span className="text-xs text-cream/40 line-through">{rupees(variant.compareAtPricePaise)}</span>}
+                            </div>
+                            <FestivePrivilegeNote variant="minimal" />
                         </div>
                     </div>
 

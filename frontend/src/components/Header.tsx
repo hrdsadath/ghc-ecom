@@ -13,6 +13,7 @@ import {
     IconUser,
 } from './Icons';
 import QuickSearchModal from './QuickSearchModal';
+import { FestiveRibbon, FestiveSnowfall, FestiveStarIcon } from './FestiveDecor';
 
 const navLink = 'text-sm text-cream/70 hover:text-cream';
 
@@ -40,14 +41,8 @@ const Header = () => {
                 Skip to content
             </a>
 
-            <aside aria-label="Store announcement" className="relative z-50 border-b border-gold-500/15 bg-[#f6f3eb]/95 py-2 px-4 text-center backdrop-blur-md">
-                <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-3 text-xs tracking-wider text-gold-700">
-                    <span className="inline-block size-1.5 rounded-full bg-gold-600 animate-pulse" />
-                    <span className="font-medium">Luxury Crockery & Dinnerware Collections · Direct Store in Vengara, Malappuram · Express Shipping</span>
-                    <span className="hidden sm:inline text-gold-600/40">|</span>
-                    <a href="tel:+918138003232" className="hidden sm:inline font-semibold text-gold-700 hover:text-gold-900 transition-colors">Concierge: +91 81380 03232</a>
-                </div>
-            </aside>
+            <FestiveSnowfall />
+            <FestiveRibbon />
 
             <header className="sticky top-0 z-40 border-b border-white/10 bg-obsidian/75 backdrop-blur-xl supports-[backdrop-filter]:bg-obsidian/60 transition-all duration-300">
                 <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 lg:h-[76px] lg:px-12">
@@ -63,11 +58,12 @@ const Header = () => {
                         </button>
 
                         <Link to="/" className="group min-w-0 shrink-0 leading-none" aria-label="Glockery Home Centre, Vengara">
-                            <span className="block font-display text-xl font-bold tracking-[0.22em] text-cream transition group-hover:text-gold-200 sm:text-2xl">
+                            <span className="flex items-center gap-1.5 font-display text-xl font-bold tracking-[0.22em] text-cream transition group-hover:text-gold-200 sm:text-2xl">
                                 GLOCKERY
+                                <FestiveStarIcon size={12} className="text-[#c9a35b] festive-twinkle" />
                             </span>
-                            <span className="mt-1 block text-[7px] font-semibold uppercase tracking-[0.26em] text-gold-400/80 sm:text-[8px]">
-                                Home Centre · Vengara
+                            <span className="mt-1 block text-[7px] font-semibold uppercase tracking-[0.26em] text-[#163226]/80 sm:text-[8px]">
+                                Holiday Edition · Vengara
                             </span>
                         </Link>
                     </div>
@@ -201,6 +197,7 @@ const Header = () => {
                         </a>
                     </div>
                 )}
+                <div className="festive-rule" aria-hidden="true" />
             </header>
 
             <QuickSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />

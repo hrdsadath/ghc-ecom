@@ -10,6 +10,13 @@ import ProductCard from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/Skeleton';
 import StoreFooter from '../components/StoreFooter';
 import TrustBadges from '../components/TrustBadges';
+import {
+    ChristmasHat,
+    FestiveCornerSprig,
+    FestiveHollyMark,
+    FestivePrivilegeNote,
+    FestiveStarIcon,
+} from '../components/FestiveDecor';
 import { useDailyTheme } from '../hooks/useDailyTheme';
 import { api } from '../lib/api';
 import { Category, Product } from '../types';
@@ -68,81 +75,106 @@ const HomePage = ({ initialProducts, initialCategories }: HomePageProps) => {
             <Header />
 
             <main id="main-content" className="flex-1">
-                {/* Hero Showcase with Glassmorphism Elevation */}
-                <section className="relative mx-auto max-w-[1440px] px-4 pt-4 sm:px-8 sm:pt-8 lg:px-12">
-                    <div className="glass-panel relative grid overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-14">
-                        {/* Ambient Gold Radial Orbs */}
-                        <div className="pointer-events-none absolute -right-20 -top-20 size-96 rounded-full bg-gold-400/10 blur-3xl" />
-                        <div className="pointer-events-none absolute -bottom-20 -left-20 size-96 rounded-full bg-amber-500/10 blur-3xl" />
-
-                        {/* Hero Text Column */}
-                        <div className="relative z-10 lg:col-span-7">
-                            <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 backdrop-blur-md">
-                                <IconSparkles size={14} className="text-gold-300" />
-                                <span className="text-xs font-semibold tracking-wider uppercase text-gold-300">
-                                    Artisanal Tableware & Living
-                                </span>
-                            </div>
-
-                            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-cream sm:text-6xl lg:text-7xl">
-                                Crockery & homeware{' '}
-                                <span className="bg-gradient-to-r from-[#9e7627] via-[#c99738] to-[#795514] bg-clip-text text-transparent">
-                                    crafted for elegance.
-                                </span>
-                            </h1>
-
-                            <p className="mt-6 max-w-lg text-base sm:text-lg leading-relaxed text-cream/75">
-                                Crockery and kitchenware for every home. Discover premium dinner sets, tea collections, crystal drinkware, and luxury kitchenware curated from Glockery Home Centre, Vengara.
-                            </p>
-
-                            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                                <a
-                                    href="#collection"
-                                    className="button-primary flex items-center justify-center gap-3 rounded-2xl py-3.5 px-8 text-sm font-semibold shadow-[0_8px_30px_rgba(26,24,21,0.25)]"
-                                >
-                                    Explore Collections <IconArrowRight size={16} />
-                                </a>
-                                <a
-                                    href="https://wa.me/916282000289"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="glass-pill flex items-center justify-center gap-2 rounded-2xl py-3.5 px-6 text-sm font-semibold text-cream/90 hover:border-gold-500/50 hover:bg-gold-500/10 hover:text-gold-900 shadow-sm"
-                                >
-                                    <IconMessageCircle size={16} className="text-gold-600" />
-                                    Chat with Glockery on WhatsApp
-                                </a>
-                            </div>
-
-                            {/* Trust Highlights Pills */}
-                            <div className="mt-10 flex flex-wrap items-center gap-3 pt-6 border-t border-white/5">
-                                <span className="glass-pill rounded-full px-3.5 py-1 text-xs text-cream/70">
-                                    ✨ Premium Fine Ceramics
-                                </span>
-                                <span className="glass-pill rounded-full px-3.5 py-1 text-xs text-cream/70">
-                                    🛡️ Shockproof Transit Packing
-                                </span>
-                                <span className="glass-pill rounded-full px-3.5 py-1 text-xs text-cream/70">
-                                    📍 Direct Vengara Storefront
-                                </span>
-                            </div>
+                {/* Hero Showcase with Luxury Christmas Hat Ornament & Glassmorphism Elevation */}
+                <section className="relative mx-auto max-w-[1440px] px-4 pt-8 sm:px-8 sm:pt-12 lg:px-12 lg:pt-14">
+                    <div className="relative">
+                        {/* Luxury Velvet & Champagne Christmas Hat Perched on Banner Corner */}
+                        <div
+                            className="pointer-events-none absolute -top-9 right-1 z-30 w-[86px] sm:-top-14 sm:right-2 sm:w-[132px] lg:-top-16 lg:-right-4 lg:w-[158px]"
+                            aria-hidden="true"
+                        >
+                            <ChristmasHat className="h-auto w-full" />
                         </div>
 
-                        {/* Hero Visual Column */}
-                        <div className="relative mt-8 lg:mt-0 lg:col-span-5">
-                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_rgba(35,30,24,0.12)] sm:aspect-[16/11]">
-                                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-obsidian/40 via-transparent to-transparent" />
-                                <Image
-                                    src={theme.hero}
-                                    alt={theme.heroAlt}
-                                    fill
-                                    priority
-                                    sizes="(min-width: 1024px) 45vw, 100vw"
-                                    className="object-cover transition-transform duration-700 hover:scale-105"
-                                />
-                                <div className="absolute bottom-4 left-4 z-20">
-                                    <span className="glass-pill rounded-xl px-3.5 py-1.5 text-xs font-medium text-cream/90 backdrop-blur-md shadow-sm">
-                                        Signature Showcase
+                        <div className="glass-panel festive-hero-frame relative grid overflow-hidden rounded-3xl border p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-14">
+                            {/* Subtle Hairline Top Accent */}
+                            <div className="festive-rule pointer-events-none absolute inset-x-0 top-0" aria-hidden="true" />
+
+                            {/* Ambient Festive Orbs (Champagne Gold, Heritage Pine, Velvet Burgundy) */}
+                            <div className="pointer-events-none absolute -right-20 -top-20 size-96 rounded-full bg-[#7a1829]/[0.07] blur-3xl" />
+                            <div className="pointer-events-none absolute right-24 top-1/3 size-72 rounded-full bg-gold-400/12 blur-3xl" />
+                            <div className="pointer-events-none absolute -bottom-24 -left-20 size-96 rounded-full bg-[#163226]/[0.08] blur-3xl" />
+
+                            {/* Delicate Corner Botanical Filigree */}
+                            <FestiveCornerSprig className="absolute bottom-0 left-0 opacity-90" />
+
+                            {/* Hero Text Column */}
+                            <div className="relative z-10 lg:col-span-7">
+                                <div className="festive-badge px-4 py-1.5 backdrop-blur-md">
+                                    <FestiveHollyMark size={17} />
+                                    <span className="text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase text-[#163226]">
+                                        Christmas &amp; New Year 2027 · Festive Edit
                                     </span>
+                                </div>
+
+                                <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-cream sm:text-6xl lg:text-7xl">
+                                    Crockery & homeware{' '}
+                                    <span className="bg-gradient-to-r from-[#7a1829] via-[#b48a37] to-[#163226] bg-clip-text text-transparent">
+                                        crafted for elegance.
+                                    </span>
+                                </h1>
+
+                                <p className="mt-6 max-w-lg text-base sm:text-lg leading-relaxed text-cream/75">
+                                    Crockery and kitchenware for every home. Discover premium dinner sets, tea collections, crystal drinkware, and luxury kitchenware curated from Glockery Home Centre, Vengara.
+                                </p>
+
+                                {/* Classy 20% Festive Privilege Callout (never reveals code) */}
+                                <FestivePrivilegeNote variant="card" className="mt-6 max-w-xl" />
+
+                                <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
+                                    <a
+                                        href="#collection"
+                                        className="button-primary flex items-center justify-center gap-3 rounded-2xl py-3.5 px-8 text-sm font-semibold shadow-[0_8px_30px_rgba(26,24,21,0.25)]"
+                                    >
+                                        Explore Collections <IconArrowRight size={16} />
+                                    </a>
+                                    <a
+                                        href="https://wa.me/916282000289"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="glass-pill flex items-center justify-center gap-2 rounded-2xl py-3.5 px-6 text-sm font-semibold text-cream/90 hover:border-gold-500/50 hover:bg-gold-500/10 hover:text-gold-900 shadow-sm"
+                                    >
+                                        <IconMessageCircle size={16} className="text-gold-600" />
+                                        Chat with Glockery on WhatsApp
+                                    </a>
+                                </div>
+
+                                {/* Trust Highlights Pills */}
+                                <div className="mt-9 flex flex-wrap items-center gap-3 pt-6 border-t border-[#c9a35b]/20">
+                                    <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs text-cream/75">
+                                        <FestiveStarIcon size={10} className="text-[#b48a37]" />
+                                        Holiday Fine Ceramics
+                                    </span>
+                                    <span className="glass-pill rounded-full px-3.5 py-1 text-xs text-cream/75">
+                                        🛡️ Gift-Safe Shockproof Packing
+                                    </span>
+                                    <span className="glass-pill rounded-full px-3.5 py-1 text-xs text-cream/75">
+                                        📍 Direct Vengara Storefront
+                                    </span>
+                                </div>
+                            </div>
+
+                            {/* Hero Visual Column */}
+                            <div className="relative mt-8 lg:mt-0 lg:col-span-5">
+                                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#c9a35b]/35 shadow-[0_20px_50px_rgba(35,30,24,0.14)] sm:aspect-[16/11]">
+                                    <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#163226]/35 via-transparent to-[#7a1829]/10" />
+                                    <Image
+                                        src={theme.hero}
+                                        alt={theme.heroAlt}
+                                        fill
+                                        priority
+                                        sizes="(min-width: 1024px) 45vw, 100vw"
+                                        className="object-cover transition-transform duration-700 hover:scale-105"
+                                    />
+                                    <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2">
+                                        <span className="glass-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-medium text-[#163226] backdrop-blur-md shadow-sm">
+                                            <IconSparkles size={12} className="text-[#b48a37]" />
+                                            Holiday Showcase · 2026–27
+                                        </span>
+                                        <span className="rounded-xl border border-[#ebd4a2]/50 bg-[#163226]/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f3dca8] backdrop-blur-md shadow-sm">
+                                            20% Off w/ Code
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -156,14 +188,15 @@ const HomePage = ({ initialProducts, initialCategories }: HomePageProps) => {
                 <section id="collection" className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
                     <header className="mb-10 flex flex-col gap-6 border-b border-stone-200/80 pb-8 md:flex-row md:items-end md:justify-between">
                         <div>
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
+                            <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                                <FestiveStarIcon size={10} className="text-[#b48a37]" />
                                 See what’s new in store
                             </span>
                             <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-cream sm:text-5xl">
-                                Signature Collections
+                                Festive Signature Collections
                             </h2>
                             <p className="mt-2 text-sm text-cream/75">
-                                Handcrafted dinnerware and kitchen accents available online and in-store.
+                                Handcrafted dinnerware for Christmas feasts &amp; New Year gatherings — enjoy 20% off every piece with your code at checkout.
                             </p>
                         </div>
 
@@ -243,14 +276,15 @@ const HomePage = ({ initialProducts, initialCategories }: HomePageProps) => {
                         <div className="pointer-events-none absolute -right-20 -top-20 size-96 rounded-full bg-emerald-500/10 blur-3xl" />
                         <div className="relative z-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
                             <div className="max-w-2xl">
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-emerald-700">
-                                    Direct Store Concierge
+                                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                                    <FestiveHollyMark size={15} />
+                                    Holiday Gifting · Direct Store Concierge
                                 </span>
                                 <h2 id="whatsapp-heading" className="mt-2 font-display text-3xl font-semibold tracking-tight text-cream sm:text-5xl">
-                                    Need Personalized Assistance?
+                                    Curating Christmas &amp; New Year Gifts?
                                 </h2>
                                 <p className="mt-4 text-sm sm:text-base leading-relaxed text-cream/75">
-                                    Send us a product screenshot, inquire about custom dinner sets, or check instant in-store stock availability. Our team in Vengara responds promptly.
+                                    Send us a product screenshot, inquire about custom festive dinner sets, or check instant in-store stock availability. Our team in Vengara responds promptly.
                                 </p>
                             </div>
                             <a

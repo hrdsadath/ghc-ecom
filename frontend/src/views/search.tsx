@@ -9,6 +9,7 @@ import ProductCard from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/Skeleton';
 import StoreFooter from '../components/StoreFooter';
 import TrustBadges from '../components/TrustBadges';
+import { FestiveHollyMark, FestivePrivilegeNote } from '../components/FestiveDecor';
 import { api } from '../lib/api';
 import { positivePage, SEARCH_PAGE_SIZE, searchRequestParams } from '../lib/search-params';
 import { Category, PaginatedProducts, Product } from '../types';
@@ -115,12 +116,16 @@ export const SearchPage = ({ initialData, initialRequest, initialCategories }: S
                 {/* Search Bar Header Pavilion */}
                 <div className="glass-panel relative overflow-hidden rounded-3xl border border-stone-200/80 p-6 sm:p-10">
                     <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-gold-400/10 blur-3xl" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
-                        Artisanal Catalog
-                    </span>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                            <FestiveHollyMark size={15} />
+                            Christmas &amp; New Year 2027 · Artisanal Catalog
+                        </span>
+                    </div>
                     <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
                         {query ? `Search: "${query}"` : 'Explore All Collections'}
                     </h1>
+                    <FestivePrivilegeNote variant="inline" className="mt-4" />
 
                     <form onSubmit={submitSearch} className="mt-6 flex max-w-2xl items-center rounded-2xl border border-stone-300/80 bg-white px-4 py-1.5 shadow-sm transition-all focus-within:border-gold-500/80 focus-within:shadow-md" role="search">
                         <IconSearch className="mr-3 shrink-0 text-gold-600" size={18} />

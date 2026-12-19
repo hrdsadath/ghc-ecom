@@ -136,6 +136,7 @@ export class CheckoutService {
     input: CreateQuoteDto,
     address: Address | null,
   ): Prisma.InputJsonObject {
+    const email = input.contactEmail?.trim().toLowerCase();
     if (cart.userId) {
       if (!input.addressId || input.shippingAddress) {
         throw new BadRequestException('Authenticated checkout requires addressId only');
@@ -144,7 +145,7 @@ export class CheckoutService {
         throw new NotFoundException('Address not found');
       }
       return {
-        email: input.contactEmail.toLowerCase(),
+        ...(email ? { email } : {}),
         recipientName: address.recipientName,
         phone: address.phone,
         line1: address.line1,
@@ -160,7 +161,7 @@ export class CheckoutService {
     }
     return {
       ...this.guestAddress(input.shippingAddress),
-      email: input.contactEmail.toLowerCase(),
+      ...(email ? { email } : {}),
     };
   }
 

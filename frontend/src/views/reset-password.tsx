@@ -72,7 +72,7 @@ export const ResetPasswordPage = () => {
             <main id="main-content" className="flex flex-1 items-center justify-center px-6 py-20">
                 <div className="glass-panel-elevated w-full max-w-md rounded-3xl p-8 sm:p-10">
                     <div className="mb-6 border-b border-white/10 pb-4">
-                        <span className="eyebrow text-gold-400">Account Security</span>
+                        <span className="eyebrow text-[#163226]">Account Security · Holiday Edition 2027</span>
                         <h1 className="mt-1 font-display text-4xl font-semibold text-cream">Create a new password</h1>
                     </div>
 

@@ -40,7 +40,7 @@ export const ShipmentTrackingPage = () => {
             <Header />
             <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-8 lg:py-16">
                 <header className="glass-panel mb-8 rounded-3xl p-8">
-                    <p className="eyebrow text-gold-400">Order Tracking</p>
+                    <p className="eyebrow text-[#163226]">Holiday Order Tracking · Christmas &amp; New Year 2027</p>
                     <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">Package journey</h1>
                     {trackingNumber && (
                         <p className="glass-pill mt-3 inline-block border-white/10 bg-white/[0.04] px-3.5 py-1 font-mono text-xs text-cream/60">

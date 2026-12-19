@@ -5,6 +5,7 @@ import { Link, useParams } from '../lib/router';
 import Header from '../components/Header';
 import StoreFooter from '../components/StoreFooter';
 import { IconCheckCircle, IconDownload } from '../components/Icons';
+import { FestiveHollyMark } from '../components/FestiveDecor';
 import { api } from '../lib/api';
 import { rupees, shortDate } from '../lib/commerce';
 import { openTrustedUrlFrom } from '../lib/navigation';
@@ -61,7 +62,11 @@ export const OrderConfirmationPage = () => {
                             </span>
                             <h1 className="mt-3 font-display text-4xl font-semibold text-cream sm:text-5xl">Thank you for your order</h1>
                             <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-cream/65">
-                                Order <strong className="font-mono text-sm text-gold-300">{order.orderNumber}</strong> has been received and is being prepared with artisanal care.
+                                Order <strong className="font-mono text-sm text-gold-300">{order.orderNumber}</strong> has been received and is being prepared with artisanal holiday care.
+                            </p>
+                            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#b48a37]/30 bg-[#faf6ee] px-4 py-1.5 text-xs font-medium text-[#163226]">
+                                <FestiveHollyMark size={15} />
+                                Warm wishes for Christmas &amp; a joyful New Year 2027
                             </p>
                         </div>
 

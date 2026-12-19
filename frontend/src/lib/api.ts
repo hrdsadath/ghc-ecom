@@ -403,7 +403,7 @@ export const api = {
 
     quote: (input: {
         cartId: string;
-        contactEmail: string;
+        contactEmail?: string;
         couponCode?: string;
         addressId?: string;
         shippingAddress?: ShippingAddressInput;

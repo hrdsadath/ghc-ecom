@@ -27,7 +27,7 @@ export type HdfcOutcome = 'captured' | 'failed' | 'pending';
 
 export interface HdfcCustomer {
   id: string;
-  email: string;
+  email?: string;
   phone: string;
   firstName?: string;
   lastName?: string;
@@ -121,7 +121,6 @@ export class HdfcGatewayService {
       amount: HdfcGatewayService.rupees(order.totalPaise),
       currency: order.currency,
       customer_id: customer.id,
-      customer_email: customer.email,
       customer_phone: customer.phone,
       payment_page_client_id: paymentPageClientId,
       action: 'paymentPage',
@@ -131,6 +130,7 @@ export class HdfcGatewayService {
       udf6: order.orderNumber,
       udf7: order.id,
     };
+    if (customer.email) body.customer_email = customer.email;
     if (customer.firstName) body.first_name = customer.firstName;
     if (customer.lastName) body.last_name = customer.lastName;
 

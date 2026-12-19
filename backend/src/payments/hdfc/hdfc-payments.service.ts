@@ -48,7 +48,7 @@ export class HdfcPaymentsService {
     private readonly prisma: PrismaService,
     private readonly carts: CartService,
     private readonly gateway: HdfcGatewayService,
-  ) {}
+  ) { }
 
   async createIntent(
     input: CreateHdfcIntentDto,
@@ -156,9 +156,9 @@ export class HdfcPaymentsService {
       ? await this.prisma.order.findUnique({ where: { id: lookup.orderId }, include })
       : lookup.hdfcOrderId
         ? await this.prisma.order.findUnique({
-            where: { hdfcOrderId: lookup.hdfcOrderId },
-            include,
-          })
+          where: { hdfcOrderId: lookup.hdfcOrderId },
+          include,
+        })
         : null;
     if (!found?.hdfcOrderId) {
       throw new NotFoundException('Order not found');
@@ -370,7 +370,7 @@ export class HdfcPaymentsService {
       .filter(Boolean);
     return {
       id: HdfcGatewayService.customerIdFor(order),
-      email: text(address.email),
+      email: text(address.email) || undefined,
       phone,
       firstName: names[0],
       lastName: names.length > 1 ? names[names.length - 1] : undefined,

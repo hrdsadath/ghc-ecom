@@ -1,10 +1,28 @@
 import React from 'react';
 import { Link } from '../lib/router';
+import { FestiveHollyMark, FestiveStarIcon } from './FestiveDecor';
 
 const StoreFooter = () => (
-    <footer className="relative border-t border-gold-500/20 bg-[#f7f5ee]/95 backdrop-blur-2xl text-cream overflow-hidden">
-        {/* Subtle Ambient Gold Glow */}
-        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 size-[600px] rounded-full bg-gold-400/10 blur-[120px]" />
+    <footer className="relative border-t border-gold-500/25 bg-[#f7f5ee]/95 backdrop-blur-2xl text-cream overflow-hidden">
+        {/* Christmas & New Year Greeting Ribbon */}
+        <div className="festive-footer-banner relative z-10 px-6 py-4">
+            <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left lg:px-6">
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm tracking-wide text-[#f6ebd4]">
+                    <FestiveHollyMark size={18} className="shrink-0" />
+                    <span className="font-display text-base sm:text-lg font-medium tracking-[0.04em] text-[#f8efe0]">
+                        Warm wishes for Christmas &amp; a joyful New Year 2027
+                    </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af5a]/45 bg-white/10 px-3.5 py-1 text-[11px] font-medium tracking-wide text-[#f3dca8]">
+                    <FestiveStarIcon size={10} className="text-[#e6cfa0] festive-twinkle" />
+                    20% Off Every Piece · Code at Checkout
+                </span>
+            </div>
+        </div>
+
+        {/* Subtle Ambient Gold & Pine Glow */}
+        <div className="pointer-events-none absolute left-1/2 top-8 -translate-x-1/2 size-[600px] rounded-full bg-gold-400/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -left-24 bottom-0 size-80 rounded-full bg-[#163226]/5 blur-[100px]" />
 
         <div className="relative mx-auto flex max-w-[1440px] flex-col gap-12 px-6 py-14 sm:px-8 lg:flex-row lg:items-start lg:justify-between lg:px-12">
             <div className="max-w-sm">
@@ -80,7 +98,7 @@ const StoreFooter = () => (
         </div>
 
         <div className="relative border-t border-stone-200/80 bg-stone-100/60 px-6 py-6 text-center text-xs text-cream/65 sm:flex sm:items-center sm:justify-between sm:px-12">
-            <span>© {new Date().getFullYear()} Glockery Home Centre. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Glockery Home Centre. All rights reserved. · Season’s Greetings 2027</span>
             <div className="mt-2 sm:mt-0 flex items-center justify-center gap-2">
                 <span>Handcrafted with precision</span>
                 <span aria-hidden="true" className="text-cream/30">•</span>

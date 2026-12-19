@@ -61,8 +61,8 @@ const InstagramReels = () => {
             <div className="glass-panel rounded-3xl p-6 sm:p-10">
                 <header className="mb-8 flex items-end justify-between gap-6">
                     <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
-                            Social Showcase
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                            Holiday Edition · Social Showcase
                         </span>
                         <h2 id="reels-heading" className="mt-1 font-display text-3xl font-semibold tracking-tight text-cream sm:text-4xl">
                             Curated In-Store Highlights

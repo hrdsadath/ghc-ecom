@@ -5,6 +5,7 @@ import { Link } from '../lib/router';
 import Header from '../components/Header';
 import StoreFooter from '../components/StoreFooter';
 import { IconAlert, IconShield } from '../components/Icons';
+import { FestiveHollyMark } from '../components/FestiveDecor';
 
 interface ErrorPageProps {
     code?: '401' | '403' | '404' | '500';
@@ -60,13 +61,17 @@ export const ErrorPage: React.FC<ErrorPageProps> = ({
                     </span>
                     <h1 className="mt-3 font-display text-4xl font-semibold text-cream sm:text-5xl">{errorDetails.title}</h1>
                     <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-cream/65">{errorDetails.desc}</p>
-                    <div className="mt-8">
+                    <div className="mt-8 space-y-4">
                         <Link
                             to={errorDetails.action.href}
                             className="button-primary inline-block"
                         >
                             {errorDetails.action.label}
                         </Link>
+                        <p className="flex items-center justify-center gap-2 text-[11px] font-medium text-[#163226]/75">
+                            <FestiveHollyMark size={14} />
+                            Season’s Greetings · Christmas &amp; New Year 2027
+                        </p>
                     </div>
                 </div>
             </main>

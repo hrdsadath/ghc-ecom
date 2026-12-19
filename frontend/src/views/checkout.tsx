@@ -3,6 +3,7 @@
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, Redirect } from '../lib/router';
 import { IconArrowRight, IconRefresh, IconShieldCheck } from '../components/Icons';
+import { FestiveHollyMark, FestivePrivilegeNote, FestiveRibbon, FestiveSnowfall, FestiveStarIcon } from '../components/FestiveDecor';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
 import { useDialog } from '../hooks/useDialog';
@@ -87,7 +88,7 @@ const CheckoutPage = () => {
 
             const createdQuote = await api.quote({
                 cartId: cart.id,
-                contactEmail,
+                ...(contactEmail ? { contactEmail } : {}),
                 couponCode: String(form.get('couponCode') || '') || undefined,
                 ...(signedIn ? { addressId } : { shippingAddress }),
             });
@@ -119,10 +120,13 @@ const CheckoutPage = () => {
 
     return (
         <div className="min-h-screen bg-obsidian text-cream">
+            <FestiveSnowfall />
+            <FestiveRibbon showConcierge={false} />
             {/* Minimalist Glass Navigation Header */}
             <header className="glass-panel sticky top-0 z-40 flex h-20 items-center justify-between gap-4 border-b border-white/10 px-4 sm:px-10 backdrop-blur-2xl">
-                <Link to="/" className="shrink-0 text-sm font-bold tracking-[0.2em] text-cream sm:text-lg">
+                <Link to="/" className="inline-flex shrink-0 items-center gap-1.5 font-display text-lg font-bold tracking-[0.2em] text-cream sm:text-xl">
                     GLOCKERY
+                    <FestiveStarIcon size={11} className="text-[#c9a35b] festive-twinkle" />
                 </Link>
                 <div className="glass-pill flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[10px] sm:text-xs text-gold-300">
                     <IconShieldCheck size={15} className="shrink-0 text-gold-400" />
@@ -160,8 +164,9 @@ const CheckoutPage = () => {
 
             <main id="main-content" className="mx-auto grid max-w-[1240px] gap-10 px-6 py-10 sm:px-10 lg:grid-cols-[1fr_420px] lg:px-12 lg:py-14">
                 <form onSubmit={submit}>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">
-                        Express Checkout
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                        <FestiveHollyMark size={15} />
+                        Express Checkout · Christmas &amp; New Year 2027
                     </span>
                     <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl text-cream">
                         Shipping & Billing Information
@@ -189,10 +194,10 @@ const CheckoutPage = () => {
                                 <span className="mb-1.5 block text-xs text-cream/70 font-medium">Recipient Full Name</span>
                                 <input className="field h-12 w-full rounded-xl text-sm border-stone-200/80 bg-white shadow-xs" name="recipientName" autoComplete="name" required />
                             </label>
-                            <label>
-                                <span className="mb-1.5 block text-xs text-cream/70 font-medium">Email Address (Order Confirmation)</span>
-                                <input className="field h-12 w-full rounded-xl text-sm border-stone-200/80 bg-white shadow-xs" name="email" type="email" autoComplete="email" defaultValue={session?.user?.email || ''} required />
-                            </label>
+                           {/* <label>
+                                <span className="mb-1.5 block text-xs text-cream/70 font-medium">Email Address (Optional)</span>
+                                <input className="field h-12 w-full rounded-xl text-sm border-stone-200/80 bg-white shadow-xs" name="email" type="email" autoComplete="email" defaultValue={session?.user?.email || ''} />
+                            </label> */}
                             <label>
                                 <span className="mb-1.5 block text-xs text-cream/70 font-medium">Contact Phone Number</span>
                                 <input className="field h-12 w-full rounded-xl text-sm border-stone-200/80 bg-white shadow-xs" name="phone" type="tel" inputMode="tel" autoComplete="tel" minLength={10} required />
@@ -220,11 +225,18 @@ const CheckoutPage = () => {
                         </section>
                     )}
 
-                    {/* Coupon Code Input */}
-                    <section className="mt-6">
+                    {/* Festive Privilege Coupon Code Input (does not disclose code) */}
+                    <section className="festive-privilege-card mt-6 rounded-2xl p-4 sm:p-5">
+                        <FestivePrivilegeNote variant="minimal" className="mb-3" />
                         <label className="block">
-                            <span className="mb-1.5 block text-xs text-cream/70 font-medium">Gift Card or Discount Code</span>
-                            <input className="field h-12 w-full rounded-xl text-sm border-stone-200/80 bg-white shadow-xs" name="couponCode" placeholder="Enter promo code (e.g. WELCOME10)" />
+                            <span className="mb-1.5 block text-xs font-semibold text-[#163226]">
+                                Festive Coupon or Gift Card Code
+                            </span>
+                            <input
+                                className="field h-12 w-full rounded-xl border-[#c9a35b]/45 bg-white text-sm shadow-xs"
+                                name="couponCode"
+                                placeholder="Enter your festive coupon code"
+                            />
                         </label>
                     </section>
 
@@ -294,6 +306,9 @@ const CheckoutPage = () => {
                     </div>
                 </aside>
             </main>
+            <footer className="border-t border-[#c9a35b]/20 bg-[#f7f5ee]/80 px-6 py-4 text-center text-xs text-[#163226]/80">
+                Warm wishes for Christmas &amp; New Year 2027 · Glockery Home Centre, Vengara
+            </footer>
         </div>
     );
 };

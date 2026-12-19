@@ -5,6 +5,7 @@ import { Link, useHistory, useLocation } from '../lib/router';
 import Header from '../components/Header';
 import StoreFooter from '../components/StoreFooter';
 import { IconAlert, IconRefresh } from '../components/Icons';
+import { FestiveHollyMark } from '../components/FestiveDecor';
 import { useCart } from '../contexts/CartContext';
 import { api, clearPendingPayment, readPendingPayment } from '../lib/api';
 import { Order } from '../types';
@@ -162,6 +163,12 @@ export const PaymentResultPage = () => {
 
             <Header />
             <main id="main-content" className="mx-auto w-full max-w-2xl flex-1 px-4 py-12 sm:px-8 lg:py-16">
+                <div className="mb-5 text-center">
+                    <span className="festive-badge px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em]">
+                        <FestiveHollyMark size={14} />
+                        Christmas &amp; New Year 2027 · Secure Checkout
+                    </span>
+                </div>
                 {status === 'checking' ? (
                     <div className="glass-panel-elevated rounded-3xl p-8 text-center sm:p-12" role="status" aria-live="polite">
                         <div className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-gold-400/30 bg-gold-400/10 text-gold-300 shadow-[0_0_20px_rgba(201,163,91,0.15)]">

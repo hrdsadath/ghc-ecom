@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import { IconArrowRight, IconSearch } from '../components/Icons';
 import StoreFooter from '../components/StoreFooter';
 import TrustBadges from '../components/TrustBadges';
+import { FestiveHollyMark } from '../components/FestiveDecor';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
 import { rupees, shortDate, titleCase } from '../lib/commerce';
@@ -43,8 +44,9 @@ export const OrderLookupPage = () => {
                 {/* Header Pavilion */}
                 <header className="glass-panel relative mb-8 overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-10">
                     <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-gold-400/10 blur-3xl" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-400/80">
-                        Order Assistance
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#163226]">
+                        <FestiveHollyMark size={14} />
+                        Holiday Order Assistance · Christmas &amp; New Year 2027
                     </span>
                     <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Track Your Order</h1>
                     <p className="mt-3 text-xs sm:text-sm leading-relaxed text-cream/65">
